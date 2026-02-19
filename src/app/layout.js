@@ -13,7 +13,7 @@ export default function RootLayout ({ children }) {
     <html>
       <body>
         <EmailJSInitializer /> 
-        {children}
+         <main>{children}</main>
         <Toaster position='top-right' />
         <Footer />
       </body>
