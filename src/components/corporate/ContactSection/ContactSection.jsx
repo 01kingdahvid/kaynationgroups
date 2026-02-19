@@ -3,6 +3,8 @@
 
 import { useState } from 'react';
 import styles from './ContactSection.module.css';
+import { useEmail } from '@/hooks/useEmail';
+
 
 const countries = [
     "United States",
@@ -24,21 +26,24 @@ const countries = [
     "Other"
 ];
 
+const initialState = {
+  fullName: '',
+  phoneNumber: '',
+  email: '',
+  currentLocation: '',
+  studyCountry: '',
+  universityInterest: '',
+  fundingPlan: '',
+  questions: ''
+};
+
 export default function ContactSection() {
-    const [formData, setFormData] = useState({
-        fullName: '',
-        phoneNumber: '',
-        email: '',
-        currentLocation: '',
-        studyCountry: '',
-        universityInterest: '',
-        fundingPlan: '',
-        questions: ''
-    });
+    const [formData, setFormData] = useState(initialState);
 
     const [errors, setErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitSuccess, setSubmitSuccess] = useState(false);
+    const { sendEmail, isSending } = useEmail();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -83,40 +88,34 @@ export default function ContactSection() {
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
+    if (!validateForm()) return;
 
-        if (!validateForm()) {
-            return;
-        }
-
-        setIsSubmitting(true);
-
-        try {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-
-            console.log('Form submitted:', formData);
-
-            setSubmitSuccess(true);
-            setFormData({
-                fullName: '',
-                phoneNumber: '',
-                email: '',
-                currentLocation: '',
-                studyCountry: '',
-                universityInterest: '',
-                fundingPlan: '',
-                questions: ''
-            });
-
-            setTimeout(() => {
-                setSubmitSuccess(false);
-            }, 5000);
-        } catch (error) {
-            console.error('Submission error:', error);
-        } finally {
-            setIsSubmitting(false);
-        }
+    // Map your form field names to the ones expected by the service
+    const data = {
+      fullName: formData.fullName,
+      phoneNumber: formData.phoneNumber,
+      email: formData.email,
+      currentLocation: formData.currentLocation,
+      studyCountry: formData.studyCountry,
+      universityInterest: formData.universityInterest,
+      fundingPlan: formData.fundingPlan,
+      questions: formData.questions,
     };
+
+    const sent = await sendEmail({
+      formType: 'Study Abroad Enquiry',
+      data,
+      replyTo: formData.email,
+    });
+
+    if (sent) {
+      setFormData(initialState);
+      setSubmitSuccess(true);
+      setTimeout(() => setSubmitSuccess(false), 5000);
+    }
+  };
+
 
     return (
         <>

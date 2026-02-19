@@ -73,6 +73,55 @@
   background: #cfcfcf;
 }
 
+/* Error state */
+.error {
+  background: #ffe5e5;
+  border: 1px solid #ff4d4f;
+}
+
+/* Ensure button is perfectly centered */
+.button {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.button button {
+  background: linear-gradient(135deg, #ffd312 0%, #ffd312 100%);
+  color: #a93ad4;
+  text-shadow: 0 1px 2px white;
+  border: none;
+  padding: 1.125rem 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 200px;
+  max-width: 200px;
+  margin: 0 auto;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.button button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a93ad4 0%, #a93ad4 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+.button button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.button button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
 /* =========================
    RESPONSIVE BREAKPOINTS
 ========================= */

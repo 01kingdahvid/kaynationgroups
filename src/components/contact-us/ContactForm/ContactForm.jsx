@@ -1,63 +1,83 @@
 "use client";
 
 import styles from "@/styles/pages/ContactPage.module.css";
+import { useEmail } from "@/hooks/useEmail";
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
+
+const initialState = {
+  name: "",
+  email: "",
+  message: "",
+};
 
 export default function ContactForm() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: ""
-  });
+  const [form, setForm] = useState(initialState);
+  const { sendEmail, isSending } = useEmail();
 
-  const handleSubmit = e => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    emailjs.send(
-      "YOUR_SERVICE_ID",
-      "YOUR_TEMPLATE_ID",
-      form,
-      "YOUR_PUBLIC_KEY"
-    ).then(() => {
-      alert("Message Sent Successfully");
-      setForm({ name: "", email: "", message: "" });
+    // Map to the canonical shape that emailService/normalise() understands
+    const sent = await sendEmail({
+      formType: "Contact Form",
+      data: {
+        from_name:  form.name,
+        from_email: form.email,
+        message:    form.message,
+      },
+      replyTo: form.email,
     });
+
+    if (sent) {
+      setForm(initialState);
+    }
   };
 
   return (
     <div className={styles.formWrap}>
-      
       <div className={styles.formHeader}>
-        <h2>GET IN <br />TOUCH</h2>
+        <h2>
+          GET IN <br />
+          TOUCH
+        </h2>
         <div className={styles.dots}></div>
       </div>
 
-      <form onSubmit={handleSubmit} className={styles.form}>
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
         <input
+          name="name"
           placeholder="Full Name"
           value={form.name}
-          onChange={e => setForm({ ...form, name: e.target.value })}
+          onChange={handleChange}
           required
         />
 
         <input
           type="email"
+          name="email"
           placeholder="Email Address"
           value={form.email}
-          onChange={e => setForm({ ...form, email: e.target.value })}
+          onChange={handleChange}
           required
         />
 
         <textarea
+          name="message"
           placeholder="Message"
           rows={5}
           value={form.message}
-          onChange={e => setForm({ ...form, message: e.target.value })}
+          onChange={handleChange}
           required
         />
 
-        <button type="submit">SEND</button>
+        <button type="submit" disabled={isSending}>
+          {isSending ? "SENDING..." : "SEND"}
+        </button>
       </form>
     </div>
   );
