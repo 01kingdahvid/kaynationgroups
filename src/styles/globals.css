@@ -19,3 +19,11 @@ body {
   overflow-x: hidden !important;
 }
 
+
+
+@media (max-width: 768px) {
+main {
+  padding-top: 100px; /* adjust to navbar height */
+}
+
+}
