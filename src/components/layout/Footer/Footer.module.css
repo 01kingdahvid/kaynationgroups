@@ -105,21 +105,22 @@
 .socialRow {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 20px;
   font-size: 20px;
   margin-bottom: 1rem;
 }
 
-.socialRow svg,
-.socialRow span {
+.socialRow a {
+  color: inherit;
   cursor: pointer;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
 }
 
-.socialRow svg:hover,
-.socialRow span:hover {
+.socialRow a:hover {
   transform: scale(1.15);
   opacity: 0.9;
+  color: #b13ac3;   /* optional: match brand accent */
 }
 
 /* ICON SIZES */

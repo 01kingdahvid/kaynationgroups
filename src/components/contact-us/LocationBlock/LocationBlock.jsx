@@ -24,29 +24,29 @@ export default function LocationBlock() {
                 </h1>
 
                 <p>
-                    6th Floor, First Central 200, 2 Lakeside Drive, First Central 200
+                    4 New Ilawe Road,
                     <br />
-                    London, NW10 7FQ,
+                    Igbara-Odo, Ekiti State,
                     <br />
-                    United Kingdom
+                    Nigeria
                 </p>
 
                 <ul>
                     <li>
-                        <FaPhoneAlt /> +44 7500897303
+                        <FaPhoneAlt /> +234 8148296255
                     </li>
                     <li>
-                        <FaPhone /> +44 2034337700
+                        <FaPhone /> +234 8148296255
                     </li>
                     <li>
-                        <FaEnvelope /> international@studynow.org.uk
+                        <FaEnvelope /> info@kaynationseducationalserviceslimited.com
                     </li>
                 </ul>
 
                 {/* MAP */}
                 <div className={styles.map}>
                     <iframe
-                        src="https://www.google.com/maps?q=6th+Floor+First+Central+200+2+Lakeside+Drive+London&output=embed"
+                        src="https://www.google.com/maps?q=4+New+Ilawe+Road+Igbara-Odo+Ekiti+State+Nigeria&output=embed"
                         loading="lazy"
                     />
                 </div>
