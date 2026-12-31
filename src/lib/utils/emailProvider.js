@@ -11,5 +11,5 @@ export default function EmailJSInitializer() {
     });
   }, []);
 
-  return null; // This component does not render anything
+  return null;
 }

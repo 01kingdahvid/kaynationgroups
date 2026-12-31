@@ -8,6 +8,7 @@ import EmailJSInitializer from '@/lib/utils/emailProvider'
 
 
 
+
 export default function RootLayout ({ children }) {
   return (
     <html>
