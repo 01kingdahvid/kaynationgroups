@@ -40,15 +40,9 @@
   gap: 60px;
 }
 
-.logoWrap {
-  text-decoration: none;
-  font-size: 2rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, #b13ac3, #45f6f5);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+
+
+
 
 .navLinks {
   display: flex;

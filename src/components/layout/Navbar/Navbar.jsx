@@ -5,6 +5,7 @@ import styles from "./Navbar.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import { Dropdown, Drawer, Button } from "antd";
+import logo from "../../../../public/images/logos/kaynation.png";
 import {
   MenuOutlined,
   MailOutlined,
@@ -105,8 +106,21 @@ export default function Navbar() {
     <>
       <header className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
         <div className={styles.leftSection}>
-          <Link href="/" className={styles.logoWrap}>
-            KNES
+          <Link
+            href="/"
+            className={styles.logoWrap}
+            aria-label="Kaynations Educational Services - Home"
+          >
+            <Image
+              src={logo}
+              alt="Kaynations Educational Services Limited"
+              width={120}
+              height={65}
+              sizes="(max-width: 768px) 130px, 180px"
+              className={styles.logoImage}
+              priority          // logo is above the fold, use this instead of loading="lazy"
+              quality={85}
+            />
           </Link>
 
           <nav className={styles.navLinks}>
@@ -228,7 +242,7 @@ export default function Navbar() {
                 <div className={styles.footerCol} style={{ animationDelay: '1.4s' }}>
                   <span><MailOutlined /></span>
                   <div className={styles.footerRow}>
-                    <p style={{fontSize: '0.63rem'}}>info@kaynationseducationalserviceslimited.com</p>
+                    <p style={{ fontSize: '0.63rem' }}>info@kaynationseducationalserviceslimited.com</p>
                     <small>Email Us</small>
                   </div>
                 </div>
