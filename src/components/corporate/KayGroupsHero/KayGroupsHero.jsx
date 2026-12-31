@@ -8,6 +8,7 @@ import {
   FacebookFilled,
   InstagramFilled,
   LinkedinFilled,
+  TikTokFilled,
   TwitterSquareFilled,
   WhatsAppOutlined,
   XOutlined,
@@ -41,12 +42,15 @@ export default function KayGroupsHero() {
 
 
           <div className={styles.socialIcons}>
-            <a href="#"><FacebookFilled /></a>
-            <a href="#"><InstagramFilled /></a>
-            <a href="#"><LinkedinFilled /></a>
-            <a href="#"><XOutlined /></a>
-            <a href="#"><WhatsAppOutlined /></a>
-            <a href="#"><YoutubeFilled/></a>
+            <a href="https://www.facebook.com/share/1FTv3Jh3PK/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrrer"><FacebookFilled /></a>
+            <a href="https://www.instagram.com/kaynations_edu" target="_blank" rel="noopener noreferrer"><InstagramFilled /></a>
+            <a href="https://twitter.com/kaynations_edu" target="_blank" rel="noopener noreferrer"><XOutlined /></a>
+            <a href="https://wa.me/+2348148296255" target="_blank" rel="noopener noreferrer"><WhatsAppOutlined /></a>
+            <a href="https://www.tiktok.com/@kaynations_edu?_r=1&_t=ZN-94uXcAdLoJi" target="_blank" rel="noopener noreferrer">
+              <TikTokFilled /> 
+            </a>
+            {/* <a href="#"><LinkedinFilled /></a> */}
+            {/* <a href="https://www.youtube.com/@kaynationseducationalservices"><YoutubeFilled /></a> */}
           </div>
 
           <div className={styles.verticalText}>CONTACT US</div>

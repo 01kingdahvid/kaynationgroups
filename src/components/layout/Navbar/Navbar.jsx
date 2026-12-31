@@ -114,7 +114,7 @@ export default function Navbar() {
             <Image
               src={logo}
               alt="Kaynations Educational Services Limited"
-              width={120}
+              width={90}
               height={65}
               sizes="(max-width: 768px) 130px, 180px"
               className={styles.logoImage}
